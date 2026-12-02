@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>BARÜ Sosyoloji Kulübü üye kaydı</title>
+<link rel="icon" href="sosyoloji_logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,sans-serif;background:#F7F6F2;color:#14181F;font-size:15px}
+h1,p{margin:0}
+h1{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:24px;line-height:1.2}
+.muted{color:#5B6472;font-size:14px}
+main{max-width:460px;margin:0 auto;padding:20px 16px 56px}
+.card{background:#fff;border:1px solid #E6E9EE;border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:16px}
+.hero{display:flex;gap:14px;align-items:center}
+.hero img{width:76px;height:76px;border-radius:16px;object-fit:cover;flex:none}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label,.lbl{font-size:14px;font-weight:500}
+.opt{font-weight:400;color:#5B6472;font-size:13px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+input[type=text],input[type=tel],input[type=email],select,textarea{width:100%;padding:0 14px;border-radius:10px;border:1px solid #CDD3DC;background:#fff;font:400 16px Inter,sans-serif;color:#14181F}
+input[type=text],input[type=tel],input[type=email],select{height:48px}
+textarea{padding:12px 14px;resize:vertical;min-height:96px}
+input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:2px solid #7A6638;outline-offset:2px}
+.err{color:#A32D2D;font-size:13px}
+.check{display:flex;gap:12px;align-items:flex-start}
+.check input{width:22px;height:22px;margin:0;flex:none;accent-color:#7A6638}
+.check label{font-size:13px;line-height:1.5;color:#444B57;font-weight:400}
+.btn{height:50px;padding:0 18px;border-radius:12px;border:0;background:#7A6638;color:#fff;font:600 16px Inter,sans-serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.btn:hover{background:#5E4E26}
+.btn[disabled]{opacity:.6;cursor:default}
+.btn.ghost{background:#fff;color:#14181F;border:1px solid #CDD3DC;font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.grp{flex-basis:100%;font-size:12px;font-weight:600;color:#5E4E26;margin-top:6px}
+.chip{position:relative;cursor:pointer}
+.chip input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.chip span{display:inline-flex;align-items:center;min-height:42px;padding:8px 14px;border:1px solid #CDD3DC;border-radius:21px;background:#fff;font-size:14px;line-height:1.35}
+.chip input:checked+span{background:#7A6638;border-color:#7A6638;color:#fff}
+.chip input:focus-visible+span{outline:2px solid #7A6638;outline-offset:2px}
+.wp{background:#E9F7EF;border:1px solid #BFE6CF;border-radius:12px;padding:16px;gap:10px}
+.wp-title{display:flex;align-items:center;gap:8px;font-family:'Space Grotesk',sans-serif;font-size:19px;font-weight:600;color:#0B5C34}
+.btn.wa{background:#128C4A;color:#fff;font-size:17px;font-weight:700;height:52px}
+.btn.wa:hover{background:#0B6B37}
+.combo{position:relative}
+.opts{position:absolute;left:0;right:0;top:100%;z-index:5;margin-top:4px;background:#fff;border:1px solid #CDD3DC;border-radius:10px;max-height:250px;overflow:auto;box-shadow:0 6px 18px rgba(20,24,31,.12)}
+.opts button{display:block;width:100%;min-height:44px;padding:9px 14px;border:0;border-bottom:1px solid #F0EEE8;background:#fff;text-align:left;font:400 15px Inter,sans-serif;color:#14181F;cursor:pointer}
+.opts button:hover,.opts button:focus{background:#F7F6F2}
+.opts button small{display:block;font-size:12px;color:#5B6472;margin-top:2px}
+.opts p{padding:12px 14px;font-size:14px;color:#5B6472}
+.done{text-align:center;align-items:center;padding:36px 22px}
+.tick{width:56px;height:56px;border-radius:50%;background:#E3F4E8;color:#17602F;display:flex;align-items:center;justify-content:center}
+.trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.ig{background:#FDF0F5;border:1px solid #F2C9DA;border-radius:12px;padding:16px;gap:10px}
+.ig-title{display:flex;align-items:center;gap:8px;font-family:'Space Grotesk',sans-serif;font-size:19px;font-weight:600;color:#8A1F55}
+.btn.ig-btn{background:linear-gradient(90deg,#F58529,#DD2A7B 45%,#8134AF);color:#fff;font-size:17px;font-weight:700;height:52px}
+.btn.ig-btn:hover{background:linear-gradient(90deg,#E0761F,#C4226A 45%,#6F2B99)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<form id="form" class="card" novalidate>
+<div class="hero"><img src="sosyoloji_logo.png" alt="BARÜ Sosyoloji Kulübü"><div><h1>Sosyoloji Kulübü'ne <span style="white-space:nowrap">Üye Ol</span></h1><p class="muted" style="margin-top:6px">Doldurması Bir Dakika Sürer.</p></div></div>
+<div class="trap" aria-hidden="true"><label for="site">Bu alanı boş bırak</label><input id="site" type="text" tabindex="-1" autocomplete="off"></div>
+<div class="field"><label for="ad">Ad Soyad</label><input id="ad" type="text" autocomplete="name"><div class="err" id="e-ad"></div></div>
+<div class="field"><label for="no">Öğrenci Numarası</label><input id="no" type="text" inputmode="numeric"><div class="err" id="e-no"></div></div>
+<div class="two">
+<div class="field"><label for="duzey">Öğrenim Düzeyi</label><select id="duzey"><option value="">Seç</option></select><div class="err" id="e-duzey"></div></div>
+<div class="field"><label for="sinif">Sınıf</label><select id="sinif"><option value="">Düzeyi seç</option></select><div class="err" id="e-sinif"></div></div>
+</div>
+<div class="field"><label for="fakulte">Fakülte</label><select id="fakulte"><option value="">Seç</option></select><div class="err" id="e-fakulte"></div></div>
+<div class="field"><label for="bolum">Bölüm</label><div class="combo"><input id="bolum" type="text" autocomplete="off" placeholder="Yazmaya başla, listeden seç" role="combobox" aria-expanded="false" aria-controls="bolum-opts"><div class="opts" id="bolum-opts" role="listbox" hidden></div></div><div class="err" id="e-bolum"></div></div>
+<div class="field"><label for="tel">Telefon</label><input id="tel" type="tel" placeholder="05xx xxx xx xx" autocomplete="tel"><div class="err" id="e-tel"></div></div>
+<div class="field"><label for="mail">E-Posta</label><input id="mail" type="email" autocomplete="email"><div class="err" id="e-mail"></div></div>
+<div class="field"><span class="lbl" id="ilgi-l">İlgi Alanların <span class="opt">(Birden Fazla Seçebilirsin)</span></span><div class="chips" id="ilgi" role="group" aria-labelledby="ilgi-l"></div><div class="err" id="e-ilgi"></div></div>
+<div class="field wp"><span class="wp-title"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"></path><path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"></path></svg>WhatsApp Grubumuz</span><p class="muted">Duyurular bu gruptan yapılır.</p><a class="btn wa" id="wp-join" target="_blank" rel="noopener" hidden>Gruba Katıl</a>
+<span class="lbl" id="wp-l">Gruba Katıldın Mı?</span><div class="chips" role="radiogroup" aria-labelledby="wp-l"><label class="chip"><input type="radio" name="wp" value="Evet"><span>Evet, Katıldım</span></label><label class="chip"><input type="radio" name="wp" value="Hayır"><span>Hayır</span></label></div><div class="err" id="e-wp"></div></div>
+<div class="field ig"><span class="ig-title"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"></circle></svg>Instagram Hesabımız</span><p class="muted">Etkinlik duyuruları ve fotoğraflar burada. <b>@barusosyolojikulubu</b></p><a class="btn ig-btn" id="ig-follow" href="https://www.instagram.com/barusosyolojikulubu/" target="_blank" rel="noopener">Takip Et</a></div>
+<div><div class="check"><input id="kvkk" type="checkbox"><label for="kvkk">Bilgilerimin yalnızca kulüp üyeliği için saklanmasını kabul ediyorum.</label></div><div class="err" id="e-kvkk"></div></div>
+<button class="btn" id="send" type="submit">Üye Ol</button>
+<div class="err" id="e-send" role="alert"></div>
+</form>
+<div id="done" class="card done" hidden>
+<div class="tick"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg></div>
+<h1>Kaydın Alındı</h1>
+<p class="muted" id="done-text"></p>
+<p class="muted" id="wp-hint" hidden>Henüz WhatsApp grubumuzda değilsin. Duyuruları kaçırmamak için katıl.</p>
+<a class="btn wa" id="wp-join2" target="_blank" rel="noopener" hidden>WhatsApp Grubuna Katıl</a>
+<button class="btn ghost" id="again" type="button">Yeni Kayıt</button>
+</div>
+</main>
+<script>
+const FLOW_URL = 'https://default5b83098c8ac74f4597cc76517854a5.05.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/02/workflows/8c098c1ece74445c8940055b947c4872/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=KTjkVHHmpIHrZUloQ--cPImnrcJDMYlAhKXR6TK0H4c';
+const WP_LINK = '';
+const FAKULTELER = {
+  'Bartın Orman Fakültesi': ['Orman Endüstri Mühendisliği', 'Orman Mühendisliği'],
+  'İnsan ve Toplum Bilimleri Fakültesi': ['Arapça Mütercim ve Tercümanlık', 'Bilgi ve Belge Yönetimi', 'Çağdaş Türk Lehçeleri ve Edebiyatları', 'Felsefe', 'İngilizce Mütercim ve Tercümanlık (İngilizce)', 'Psikoloji', 'Sanat Tarihi', 'Sosyoloji', 'Tarih', 'Türk Dili ve Edebiyatı'],
+  'Eğitim Fakültesi': ['Fen Bilgisi Öğretmenliği', 'İlköğretim Matematik Öğretmenliği', 'İngilizce Öğretmenliği (İngilizce)', 'Okul Öncesi Öğretmenliği', 'Özel Eğitim Öğretmenliği', 'Rehberlik ve Psikolojik Danışmanlık', 'Sınıf Öğretmenliği', 'Sosyal Bilgiler Öğretmenliği', 'Türkçe Öğretmenliği', 'Resim-İş Öğretmenliği'],
+  'Fen Fakültesi': ['Bilgisayar Teknolojisi ve Bilişim Sistemleri', 'Biyoteknoloji', 'Matematik', 'Moleküler Biyoloji ve Genetik'],
+  'İktisadi ve İdari Bilimler Fakültesi': ['İktisat', 'İşletme', 'Siyaset Bilimi ve Kamu Yönetimi', 'Turizm İşletmeciliği', 'Uluslararası Ticaret ve Lojistik', 'Yönetim Bilişim Sistemleri'],
+  'İlahiyat Fakültesi': ['İlahiyat'],
+  'Mühendislik, Mimarlık ve Tasarım Fakültesi': ['Bilgisayar Mühendisliği', 'Elektrik-Elektronik Mühendisliği', 'İnşaat Mühendisliği', 'Makine Mühendisliği', 'Metalurji ve Malzeme Mühendisliği', 'Peyzaj Mimarlığı'],
+  'Sağlık Bilimleri Fakültesi': ['Ebelik', 'Hemşirelik', 'Sosyal Hizmet'],
+  'Spor Bilimleri Fakültesi': ['Antrenörlük Eğitimi', 'Beden Eğitimi ve Spor Öğretmenliği', 'Rekreasyon', 'Spor Yöneticiliği']
+};
+const ILGI_GRUP = {
+  'Sosyoloji ve Akademi': ['Klasik ve çağdaş sosyoloji kuramları okumaları', 'Akademisyenlerle söyleşi ve bölüm seminerleri', 'Toplumsal cinsiyet, göç ve kent sosyolojisi', 'Film ve belgesel gösterimi ile tartışma', 'Kitap kulübü ve makale okuma grupları', 'Lisansüstü (Yüksek Lisans / Doktora) ve akademi rehberliği', 'ALES ve akademik sınav çalışma grupları'],
+  'Araştırma ve Yöntem': ['Saha araştırması ve anket tasarımı', 'Nitel araştırma: mülakat ve odak grup', 'SPSS, R ve veri analizi', 'Sosyal medya ve dijital toplum araştırmaları', 'Akademik yazım ve APA kaynak gösterme', 'TÜBİTAK (2209-A vb.) öğrenci araştırma projeleri'],
+  'Kariyer ve Saha': ['Sosyolog olarak kariyer seçenekleri', 'Kamu kurumları ve STK ziyaretleri', 'Sosyal hizmet, insan kaynakları ve kamuoyu araştırmaları', 'Mezunlarla buluşma ve kariyer günleri', 'Staj, CV ve LinkedIn profili hazırlığı', 'KPSS ve kamu kariyeri bilgilendirme', 'Yurt dışı fırsatları (Erasmus+, ESC, yurt dışı staj)'],
+  'Toplum ve Kültür': ['Kültürel geziler ve şehir yürüyüşleri', 'Münazara ve tartışma atölyeleri', 'Sergi, söyleşi ve panel organizasyonu', 'Sosyal sorumluluk ve gönüllülük projeleri'],
+  'Kulüp İçi Rol ve Sosyal Etkinlikler': ['Etkinlik organizasyonu', 'Sosyal medya, tasarım ve içerik üretimi', 'Sponsorluk ve dış ilişkiler', 'Tanışma etkinlikleri, doğa yürüyüşü ve şehir dışı gezileri']
+};
+const ILGI = Object.values(ILGI_GRUP).flat();
+const FAK_ADLARI = Object.keys(FAKULTELER);
+const FLAT = FAK_ADLARI.flatMap((f) => FAKULTELER[f].map((b) => ({ f, b })));
+const SINIF_MAP = {
+  'Ön lisans': ['Hazırlık', '1', '2'],
+  'Lisans': ['Hazırlık', '1', '2', '3', '4'],
+  'Yüksek lisans': ['Hazırlık', 'Ders dönemi', 'Tez dönemi'],
+  'Doktora': ['Hazırlık', 'Ders dönemi', 'Tez dönemi']
+};
+const DUZEYLER = Object.keys(SINIF_MAP);
+const norm = (t) => t.toLocaleLowerCase('tr-TR').replace(/ı/g, 'i').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+const $ = (id) => document.getElementById(id);
+
+function fill(sel, items) { items.forEach((it) => { const o = document.createElement('option'); o.textContent = it; sel.appendChild(o); }); }
+fill($('duzey'), DUZEYLER); fill($('fakulte'), FAK_ADLARI);
+
+const WP_VAR = /^https:\/\/chat\.whatsapp\.com\//.test(WP_LINK);
+if (WP_VAR) { $('wp-join').href = WP_LINK; $('wp-join').hidden = false; $('wp-join2').href = WP_LINK; }
+
+Object.keys(ILGI_GRUP).forEach((grup) => {
+  const h = document.createElement('div'); h.className = 'grp'; h.textContent = grup; $('ilgi').appendChild(h);
+  ILGI_GRUP[grup].forEach((name) => {
+    const l = document.createElement('label'); l.className = 'chip';
+    const i = document.createElement('input'); i.type = 'checkbox'; i.value = name;
+    const sp = document.createElement('span'); sp.textContent = name;
+    i.addEventListener('change', () => { $('e-ilgi').textContent = ''; });
+    l.append(i, sp); $('ilgi').appendChild(l);
+  });
+});
+document.querySelectorAll('input[name=wp]').forEach((r) => r.addEventListener('change', () => { $('e-wp').textContent = ''; }));
+const secilenIlgi = () => Array.from(document.querySelectorAll('#ilgi input:checked')).map((x) => x.value);
+const secilenWp = () => { const r = document.querySelector('input[name=wp]:checked'); return r ? r.value : ''; };
+
+function syncSinif() {
+  const sel = $('sinif'); const d = $('duzey').value; sel.textContent = '';
+  const first = document.createElement('option'); first.value = ''; first.textContent = d ? 'Seç' : 'Düzeyi seç'; sel.appendChild(first);
+  if (d) fill(sel, SINIF_MAP[d]);
+}
+$('duzey').addEventListener('change', () => { syncSinif(); $('e-sinif').textContent = ''; });
+
+function closeOpts() { $('bolum-opts').hidden = true; $('bolum').setAttribute('aria-expanded', 'false'); }
+function openOpts() {
+  const box = $('bolum-opts'); const q = norm($('bolum').value.trim()); const f = $('fakulte').value;
+  const rank = (x) => { const n = norm(x.b); return n.startsWith(q) ? 0 : (n.split(/[\s-]+/).some((w) => w.startsWith(q)) ? 1 : 2); };
+  const list = FLAT.filter((x) => (!f || x.f === f) && (!q || norm(x.b).includes(q))).sort((a, b) => rank(a) - rank(b));
+  box.textContent = '';
+  if (!list.length) { const p = document.createElement('p'); p.textContent = f ? 'Bu fakültede eşleşen bölüm yok.' : 'Eşleşen bölüm yok.'; box.appendChild(p); }
+  list.forEach((x) => {
+    const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'option'); b.textContent = x.b;
+    if (!f) { const sm = document.createElement('small'); sm.textContent = x.f; b.appendChild(sm); }
+    b.addEventListener('pointerdown', (ev) => ev.preventDefault());
+    b.addEventListener('click', () => { $('bolum').value = x.b; $('fakulte').value = x.f; $('e-bolum').textContent = ''; $('e-fakulte').textContent = ''; closeOpts(); });
+    box.appendChild(b);
+  });
+  box.hidden = false; $('bolum').setAttribute('aria-expanded', 'true');
+}
+$('bolum').addEventListener('focus', openOpts);
+$('bolum').addEventListener('input', openOpts);
+$('bolum').addEventListener('blur', () => setTimeout(closeOpts, 150));
+$('bolum').addEventListener('keydown', (ev) => { if (ev.key === 'Escape') closeOpts(); });
+$('fakulte').addEventListener('change', () => { const f = $('fakulte').value; if (f && !FAKULTELER[f].includes($('bolum').value)) $('bolum').value = ''; });
+
+function telDuzelt(v) {
+  const arti = v.trim().startsWith('+');
+  let d = v.replace(/\D/g, '');
+  if (d.startsWith('0090')) d = d.slice(4);
+  else if (d.startsWith('90') && d.length === 12) d = d.slice(2);
+  else if (arti) return '+' + d;
+  if (d.length === 10 && d[0] !== '0') d = '0' + d;
+  return d;
+}
+
+const RULES = [
+  ['ad', (v) => v.trim().split(/\s+/).length >= 2 ? '' : 'Adını ve soyadını yaz'],
+  ['no', (v) => /^\d{6,12}$/.test(v.trim()) ? '' : 'Sadece rakam, 6 ile 12 hane arası'],
+  ['duzey', (v) => v ? '' : 'Düzey seç'],
+  ['sinif', (v) => v ? '' : 'Sınıf seç'],
+  ['fakulte', (v) => v ? '' : 'Fakülte seç'],
+  ['bolum', (v) => FLAT.some((x) => x.b === v && x.f === $('fakulte').value) ? '' : 'Bölümü listeden seç'],
+  ['tel', (v) => /^(0\d{10}|\+\d{10,15})$/.test(telDuzelt(v)) ? '' : 'Telefonu eksiksiz yaz, örneğin 0555 111 22 33'],
+  ['mail', (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) ? '' : 'Geçerli bir e-posta yaz']
+];
+RULES.forEach(([id]) => $(id).addEventListener('input', () => { $('e-' + id).textContent = ''; }));
+$('kvkk').addEventListener('change', () => { $('e-kvkk').textContent = ''; });
+
+function simdi() {
+  const d = new Date(); const p = (n) => String(n).padStart(2, '0');
+  return p(d.getDate()) + '.' + p(d.getMonth() + 1) + '.' + d.getFullYear() + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+}
+
+$('form').addEventListener('submit', async (ev) => {
+  ev.preventDefault();
+  $('e-send').textContent = '';
+  let first = null;
+  RULES.forEach(([id, fn]) => { const msg = fn($(id).value); $('e-' + id).textContent = msg; if (msg && !first) first = $(id); });
+  if (!secilenIlgi().length) { $('e-ilgi').textContent = 'En az bir ilgi alanı seç'; if (!first) first = document.querySelector('#ilgi input'); }
+  if (!secilenWp()) { $('e-wp').textContent = 'Evet ya da hayır seç'; if (!first) first = document.querySelector('input[name=wp]'); }
+  if (!$('kvkk').checked) { $('e-kvkk').textContent = 'Devam etmek için onay kutusunu işaretle'; if (!first) first = $('kvkk'); }
+  if (first) { first.focus(); return; }
+  const rec = { zaman: simdi(), ad: $('ad').value.trim(), no: $('no').value.trim(), duzey: $('duzey').value, fakulte: $('fakulte').value, bolum: $('bolum').value, sinif: $('sinif').value, tel: telDuzelt($('tel').value), mail: $('mail').value.trim(), ilgi: secilenIlgi().join('; '), wp: secilenWp(), kvkk: 'Evet' };
+  const btn = $('send'); btn.disabled = true; btn.textContent = 'Gönderiliyor';
+  try {
+    if (!$('site').value) {
+      const r = await fetch(FLOW_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(rec) });
+      if (!r.ok) throw new Error(String(r.status));
+    }
+    $('done-text').textContent = rec.ad.split(/\s+/)[0] + ', üye olduğun için teşekkür ederiz.';
+    const davet = WP_VAR && rec.wp === 'Hayır';
+    $('wp-hint').hidden = !davet; $('wp-join2').hidden = !davet;
+    $('form').hidden = true; $('done').hidden = false; window.scrollTo(0, 0);
+  } catch (e) {
+    $('e-send').textContent = 'Kayıt gönderilemedi. İnternetini kontrol edip tekrar dene.';
+  }
+  btn.disabled = false; btn.textContent = 'Üye Ol';
+});
+$('again').addEventListener('click', () => { $('form').reset(); syncSinif(); $('form').hidden = false; $('done').hidden = true; window.scrollTo(0, 0); });
+</script>
+</body>
+</html>
