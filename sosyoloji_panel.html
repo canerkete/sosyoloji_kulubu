@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>BARÜ Sosyoloji Kulübü yönetici paneli</title>
+<link rel="icon" href="sosyoloji_logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,sans-serif;background:#F7F6F2;color:#14181F;font-size:15px}
+h1,h2,p{margin:0}
+h1{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:24px;line-height:1.2}
+h2{font-size:16px;font-weight:600}
+.muted{color:#5B6472;font-size:14px}
+.card{background:#fff;border:1px solid #E6E9EE;border-radius:14px;padding:22px}
+.login{max-width:380px;margin:9vh auto 0;display:flex;flex-direction:column;gap:16px}
+.login img{width:72px;height:72px;border-radius:16px;object-fit:cover}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:14px;font-weight:500}
+input[type=text],input[type=password],input[type=search],select{width:100%;height:48px;padding:0 14px;border-radius:10px;border:1px solid #CDD3DC;background:#fff;font:400 16px Inter,sans-serif;color:#14181F}
+input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid #7A6638;outline-offset:2px}
+.err{color:#A32D2D;font-size:14px;min-height:20px}
+.btn{height:46px;padding:0 16px;border-radius:12px;border:0;background:#7A6638;color:#fff;font:600 15px Inter,sans-serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.btn:hover{background:#5E4E26}
+.btn[disabled]{opacity:.6;cursor:default}
+.btn.ghost{background:#fff;color:#14181F;border:1px solid #CDD3DC;font-weight:500}
+.btn.ghost:hover{background:#F7F6F2}
+.top{background:#fff;border-bottom:1px solid #E6E9EE}
+.top-in{max-width:1200px;margin:0 auto;padding:14px 20px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.brand{display:flex;gap:12px;align-items:center}
+.brand img{width:48px;height:48px;border-radius:12px;object-fit:cover}
+.brand b{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:17px;display:block}
+.brand span{font-size:13px;color:#5B6472}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+main{max-width:1200px;margin:0 auto;padding:20px 20px 56px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:14px}
+.kpi span{font-size:13px;color:#5B6472;display:block;margin-bottom:6px}
+.kpi b{font-family:'Space Grotesk',sans-serif;font-size:34px;font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:14px}
+.row>.card{min-width:0}
+.bars{display:flex;align-items:flex-end;gap:12px;height:180px;margin-top:18px}
+.bar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;height:100%}
+.bar i{display:block;width:100%;border-radius:6px 6px 0 0;background:#927C4F;min-height:2px}
+.bar.today i{background:#F0541E}
+.bar small{font-size:12px;color:#5B6472}
+.bar em{font-style:normal;font-size:13px}
+.hbars{display:flex;flex-direction:column;gap:14px;margin-top:18px}
+.hbar div:first-child{display:flex;justify-content:space-between;gap:12px;font-size:14px;margin-bottom:6px}
+.hbar div:first-child span:last-child{white-space:nowrap}
+.track{height:10px;border-radius:5px;background:#ECEEF1}
+.track i{display:block;height:10px;border-radius:5px;background:#927C4F}
+.dist{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-bottom:14px}
+.dist .card{min-width:0}
+.more{font-size:13px;color:#5B6472;margin-top:2px}
+.head{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.filters{display:flex;flex-wrap:wrap;gap:10px}
+.filters input{width:230px}
+.filters select{width:auto}
+.tablebox{overflow-x:auto;margin-top:14px}
+table{width:100%;border-collapse:collapse}
+th,td{padding:12px 14px;text-align:left;font-size:14px;white-space:nowrap}
+td.wrap{white-space:normal;min-width:240px}
+th{font-weight:500;color:#5B6472;font-size:13px}
+tbody tr{border-top:1px solid #E6E9EE}
+.dup{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;background:#FDF0DC;color:#7A4504;font-size:12px;font-weight:500}
+.empty{padding:28px;text-align:center;color:#5B6472}
+.overlay{position:fixed;inset:0;background:rgba(20,24,31,.5);display:flex;align-items:center;justify-content:center;padding:20px}
+.modal{background:#fff;border-radius:16px;padding:26px;max-width:340px;width:100%;display:flex;flex-direction:column;gap:14px;align-items:center;text-align:center}
+#qrbox svg{width:230px;height:230px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<section id="login-view">
+<form id="login" class="card login" novalidate>
+<img src="sosyoloji_logo.png" alt="BARÜ Sosyoloji Kulübü">
+<div><h1>Yönetici paneli</h1><p class="muted" style="margin-top:6px">Devam etmek için giriş yap.</p></div>
+<div class="field"><label for="u">Kullanıcı adı</label><input id="u" type="text" autocomplete="username" autocapitalize="none" spellcheck="false"></div>
+<div class="field"><label for="p">Şifre</label><input id="p" type="password" autocomplete="current-password"></div>
+<button class="btn" id="login-btn" type="submit">Giriş yap</button>
+<div class="err" id="login-err" role="alert"></div>
+</form>
+</section>
+<section id="panel-view" hidden>
+<div class="top"><div class="top-in">
+<div class="brand"><img src="sosyoloji_logo.png" alt=""><div><b>Yönetici paneli</b><span id="stamp"></span></div></div>
+<div class="actions">
+<button class="btn ghost" id="refresh" type="button">Yenile</button>
+<button class="btn ghost" id="qr-open" type="button">QR kodu göster</button>
+<button class="btn" id="export" type="button">Excel için indir</button>
+<button class="btn ghost" id="logout" type="button">Çıkış</button>
+</div>
+</div></div>
+<main>
+<div class="kpis">
+<div class="card kpi"><span>Toplam üye</span><b id="k-total">0</b></div>
+<div class="card kpi"><span>Bugün katılan</span><b id="k-today">0</b></div>
+<div class="card kpi"><span>Son 7 gün</span><b id="k-week">0</b></div>
+<div class="card kpi"><span>WhatsApp grubunda</span><b id="k-wp">0</b></div>
+</div>
+<div class="row">
+<div class="card" style="flex:3 1 380px"><h2>Son 7 gün</h2><div class="bars" id="bars"></div></div>
+<div class="card" style="flex:2 1 300px"><h2>Fakülteye göre</h2><div class="hbars" id="d-fak"></div></div>
+</div>
+<div class="dist">
+<div class="card"><h2>Öğrenim düzeyi</h2><div class="hbars" id="d-duzey"></div></div>
+<div class="card"><h2>Sınıf</h2><div class="hbars" id="d-sinif"></div></div>
+<div class="card"><h2>WhatsApp grubu</h2><div class="hbars" id="d-wp"></div></div>
+<div class="card"><h2>Bölüm</h2><div class="hbars" id="d-bolum"></div></div>
+<div class="card"><h2>İlgi alanları</h2><div class="hbars" id="d-ilgi"></div></div>
+</div>
+<div class="card">
+<div class="head">
+<div><h2>Üye listesi</h2><p class="more" id="dup-note"></p></div>
+<div class="filters">
+<input id="q" type="search" placeholder="İsim ya da öğrenci no ara" aria-label="Ara">
+<select id="f-fak" aria-label="Fakülte filtresi"><option value="">Tüm fakülteler</option></select>
+<select id="f-duzey" aria-label="Düzey filtresi"><option value="">Tüm düzeyler</option></select>
+</div>
+</div>
+<div class="tablebox"><table><thead><tr><th>Ad Soyad</th><th>Öğrenci no</th><th>Düzey</th><th>Fakülte</th><th>Bölüm</th><th>Sınıf</th><th>Telefon</th><th>E-posta</th><th>WhatsApp</th><th>İlgi alanları</th><th>Kayıt</th></tr></thead><tbody id="rows"></tbody></table><div class="empty" id="empty" hidden>Gösterilecek üye yok.</div></div>
+</div>
+</main>
+</section>
+<div class="overlay" id="qr" hidden>
+<div class="modal" role="dialog" aria-labelledby="qr-title">
+<h2 id="qr-title">Kayıt formu QR kodu</h2>
+<div id="qrbox"></div>
+<p class="muted" id="qr-url"></p>
+<button class="btn ghost" id="qr-close" type="button">Kapat</button>
+</div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+const PANEL_URL = 'https://default5b83098c8ac74f4597cc76517854a5.05.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/08/workflows/8d78d538094b4e548b3adc0fcda2c321/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=s65gQssURUgvmP-pZND0b9FpMibeckT1VqYxIaC8BTg';
+const FORM_URL = 'https://canerkete.github.io/sosyoloji_kulubu/sosyoloji_index.html';
+const KEY = 'baru-sosyoloji-panel';
+const GUNLER = ['Paz', 'Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt'];
+const $ = (id) => document.getElementById(id);
+let data = [];
+let cred = null;
+let timer = null;
+
+function dayStart(d) { const x = new Date(d); x.setHours(0, 0, 0, 0); return x.getTime(); }
+
+function tarih(v) {
+  if (v === null || v === undefined || v === '') return null;
+  const s = String(v).trim();
+  let m = s.match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})(?:\s+(\d{1,2}):(\d{2}))?/);
+  if (m) return new Date(+m[3], +m[2] - 1, +m[1], +(m[4] || 0), +(m[5] || 0)).getTime();
+  if (/^\d+(\.\d+)?$/.test(s)) {
+    const u = new Date(Math.round((parseFloat(s) - 25569) * 86400000));
+    return new Date(u.getUTCFullYear(), u.getUTCMonth(), u.getUTCDate(), u.getUTCHours(), u.getUTCMinutes()).getTime();
+  }
+  m = s.match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/);
+  if (m) return new Date(+m[1], +m[2] - 1, +m[3], +m[4], +m[5]).getTime();
+  return null;
+}
+
+const t = (v) => (v === null || v === undefined) ? '' : String(v).trim();
+
+function cevir(rows) {
+  return rows.map((r) => ({
+    ts: tarih(r['Kayıt zamanı']), ad: t(r['Ad soyad']), no: t(r['Öğrenci no']), duzey: t(r['Öğrenim düzeyi']), fakulte: t(r['Fakülte']),
+    bolum: t(r['Bölüm']), sinif: t(r['Sınıf']), tel: t(r['Telefon']), mail: t(r['E-posta']), ilgi: t(r['İlgi alanları']), wp: t(r['WhatsApp grubunda'])
+  })).filter((r) => r.ad || r.no);
+}
+
+async function getir(c) {
+  let r;
+  try { r = await fetch(PANEL_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(c) }); }
+  catch (e) { throw new Error('Bağlantı kurulamadı. İnternetini kontrol et.'); }
+  if (r.status === 401) throw new Error('Kullanıcı adı ya da şifre yanlış.');
+  if (!r.ok) throw new Error('Sunucu hata verdi (kod ' + r.status + ').');
+  let j;
+  try { j = await r.json(); } catch (e) { throw new Error('Sunucudan beklenmeyen bir cevap geldi.'); }
+  const rows = Array.isArray(j) ? j : (j && Array.isArray(j.value) ? j.value : null);
+  if (!rows) throw new Error('Sunucudan liste gelmedi.');
+  return cevir(rows);
+}
+
+function kaydetCred(c) { try { sessionStorage.setItem(KEY, JSON.stringify(c)); } catch (e) {} }
+function okuCred() { try { const v = JSON.parse(sessionStorage.getItem(KEY)); return v && v.kullanici ? v : null; } catch (e) { return null; } }
+function silCred() { try { sessionStorage.removeItem(KEY); } catch (e) {} }
+
+function goster(panel) { $('login-view').hidden = panel; $('panel-view').hidden = !panel; }
+
+async function yukle(sessiz) {
+  const btn = $('refresh'); btn.disabled = true; btn.textContent = 'Yenileniyor';
+  try {
+    data = await getir(cred);
+    const d = new Date(); $('stamp').textContent = 'Son güncelleme ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+    render();
+  } catch (e) {
+    if (!sessiz) $('stamp').textContent = e.message;
+    if (/yanlış/.test(e.message)) cikis(e.message);
+  }
+  btn.disabled = false; btn.textContent = 'Yenile';
+}
+
+function cikis(msg) {
+  cred = null; silCred(); data = []; if (timer) clearInterval(timer); timer = null;
+  render(); $('stamp').textContent = '';
+  $('p').value = ''; $('login-err').textContent = msg || ''; goster(false);
+}
+
+$('login').addEventListener('submit', async (ev) => {
+  ev.preventDefault();
+  const c = { kullanici: $('u').value.trim(), sifre: $('p').value };
+  if (!c.kullanici || !c.sifre) { $('login-err').textContent = 'Kullanıcı adını ve şifreyi yaz.'; return; }
+  const btn = $('login-btn'); btn.disabled = true; btn.textContent = 'Giriş yapılıyor'; $('login-err').textContent = '';
+  try {
+    data = await getir(c); cred = c; kaydetCred(c); goster(true);
+    const d = new Date(); $('stamp').textContent = 'Son güncelleme ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+    render(); timer = setInterval(() => yukle(true), 60000);
+  } catch (e) { $('login-err').textContent = e.message; }
+  btn.disabled = false; btn.textContent = 'Giriş yap';
+});
+$('logout').addEventListener('click', () => cikis(''));
+$('refresh').addEventListener('click', () => yukle(false));
+
+function countBy(vals) {
+  const m = new Map(); vals.forEach((v) => { if (v) m.set(v, (m.get(v) || 0) + 1); });
+  return Array.from(m.entries()).sort((a, b) => b[1] - a[1]);
+}
+function drawBars(id, pairs, limit) {
+  const box = $(id); box.textContent = '';
+  const total = Math.max(1, data.length); const max = Math.max(1, ...pairs.map((c) => c[1]));
+  const shown = limit ? pairs.slice(0, limit) : pairs;
+  shown.forEach(([name, n]) => {
+    const w = document.createElement('div'); w.className = 'hbar';
+    const top = document.createElement('div'); const a = document.createElement('span'); a.textContent = name;
+    const c = document.createElement('span'); c.textContent = n + ' · %' + Math.round((n / total) * 100); top.append(a, c);
+    const tr = document.createElement('div'); tr.className = 'track'; const i = document.createElement('i'); i.style.width = Math.round((n / max) * 100) + '%'; tr.appendChild(i);
+    w.append(top, tr); box.appendChild(w);
+  });
+  if (limit && pairs.length > limit) { const p = document.createElement('p'); p.className = 'more'; p.textContent = 'İlk ' + limit + ' gösteriliyor, ' + (pairs.length - limit) + ' tane daha var.'; box.appendChild(p); }
+  if (!pairs.length) { const p = document.createElement('p'); p.className = 'more'; p.textContent = 'Henüz kayıt yok.'; box.appendChild(p); }
+}
+function when(ts) {
+  if (!ts) return '';
+  const d = new Date(ts); const hm = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+  const diff = Math.round((dayStart(Date.now()) - dayStart(ts)) / 86400000);
+  if (diff === 0) return 'Bugün ' + hm;
+  if (diff === 1) return 'Dün ' + hm;
+  return d.toLocaleDateString('tr-TR', { day: 'numeric', month: 'short' }) + ' ' + hm;
+}
+function doldur(sel, vals, ilk) {
+  const cur = sel.value; sel.textContent = '';
+  const o = document.createElement('option'); o.value = ''; o.textContent = ilk; sel.appendChild(o);
+  vals.forEach((v) => { const x = document.createElement('option'); x.textContent = v; sel.appendChild(x); });
+  if (vals.includes(cur)) sel.value = cur;
+}
+
+function render() {
+  const today = dayStart(Date.now());
+  $('k-total').textContent = data.length;
+  $('k-today').textContent = data.filter((r) => r.ts && dayStart(r.ts) === today).length;
+  $('k-week').textContent = data.filter((r) => r.ts && dayStart(r.ts) >= today - 6 * 86400000).length;
+  $('k-wp').textContent = data.filter((r) => r.wp === 'Evet').length;
+
+  const bars = $('bars'); bars.textContent = '';
+  const counts = []; for (let i = 6; i >= 0; i--) { const d = today - i * 86400000; counts.push([d, data.filter((r) => r.ts && dayStart(r.ts) === d).length]); }
+  const max = Math.max(1, ...counts.map((c) => c[1]));
+  counts.forEach(([d, n], idx) => {
+    const b = document.createElement('div'); b.className = 'bar' + (idx === 6 ? ' today' : '');
+    const em = document.createElement('em'); em.textContent = n;
+    const i = document.createElement('i'); i.style.height = Math.round((n / max) * 130) + 'px';
+    const s = document.createElement('small'); s.textContent = idx === 6 ? 'Bugün' : GUNLER[new Date(d).getDay()];
+    b.append(em, i, s); bars.appendChild(b);
+  });
+
+  drawBars('d-fak', countBy(data.map((r) => r.fakulte)));
+  drawBars('d-duzey', countBy(data.map((r) => r.duzey)));
+  drawBars('d-sinif', countBy(data.map((r) => (r.duzey && r.sinif) ? r.duzey + ' · ' + r.sinif : r.sinif)));
+  drawBars('d-wp', countBy(data.map((r) => r.wp === 'Evet' ? 'Gruba katıldı' : 'Katılmadı')));
+  drawBars('d-bolum', countBy(data.map((r) => r.bolum)), 10);
+  drawBars('d-ilgi', countBy(data.flatMap((r) => r.ilgi ? r.ilgi.split('; ') : [])), 10);
+
+  doldur($('f-fak'), countBy(data.map((r) => r.fakulte)).map((c) => c[0]), 'Tüm fakülteler');
+  doldur($('f-duzey'), countBy(data.map((r) => r.duzey)).map((c) => c[0]), 'Tüm düzeyler');
+
+  const noSay = new Map(); data.forEach((r) => { if (r.no) noSay.set(r.no, (noSay.get(r.no) || 0) + 1); });
+  const dupKisi = Array.from(noSay.values()).filter((n) => n > 1).length;
+  $('dup-note').textContent = dupKisi ? dupKisi + ' öğrenci numarası birden fazla kez kayıtlı, listede işaretli.' : '';
+
+  const q = $('q').value.trim().toLocaleLowerCase('tr-TR'); const ff = $('f-fak').value; const fd = $('f-duzey').value;
+  const list = data.filter((r) => (!q || r.ad.toLocaleLowerCase('tr-TR').includes(q) || r.no.includes(q)) && (!ff || r.fakulte === ff) && (!fd || r.duzey === fd)).sort((a, b) => (b.ts || 0) - (a.ts || 0));
+  const rows = $('rows'); rows.textContent = '';
+  list.forEach((r) => {
+    const tr = document.createElement('tr');
+    [r.ad, r.no, r.duzey, r.fakulte, r.bolum, r.sinif, r.tel, r.mail, r.wp, r.ilgi, when(r.ts)].forEach((v, i) => {
+      const td = document.createElement('td'); td.textContent = v; if (i === 9) td.className = 'wrap';
+      if (i === 1 && noSay.get(r.no) > 1) { const b = document.createElement('span'); b.className = 'dup'; b.textContent = 'Yinelenen'; td.appendChild(b); }
+      tr.appendChild(td);
+    });
+    rows.appendChild(tr);
+  });
+  $('empty').hidden = list.length > 0;
+}
+['q', 'f-fak', 'f-duzey'].forEach((id) => $(id).addEventListener('input', render));
+
+$('export').addEventListener('click', () => {
+  const head = ['Kayıt zamanı', 'Ad Soyad', 'Öğrenci no', 'Öğrenim düzeyi', 'Fakülte', 'Bölüm', 'Sınıf', 'Telefon', 'E-posta', 'İlgi alanları', 'WhatsApp grubunda'];
+  const esc = (v) => '"' + String(v).replace(/"/g, '""') + '"';
+  const metin = (v) => v ? '="' + String(v).replace(/"/g, '') + '"' : '';
+  const lines = data.slice().sort((a, b) => (a.ts || 0) - (b.ts || 0)).map((r) => [r.ts ? new Date(r.ts).toLocaleString('tr-TR') : '', r.ad, metin(r.no), r.duzey, r.fakulte, r.bolum, r.sinif, metin(r.tel), r.mail, r.ilgi, r.wp].map(esc).join(';'));
+  const blob = new Blob(['﻿' + [head.map(esc).join(';')].concat(lines).join('\r\n')], { type: 'text/csv;charset=utf-8' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'uyeler.csv'; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+});
+
+$('qr-open').addEventListener('click', () => {
+  const box = $('qrbox'); box.textContent = '';
+  try { const qr = qrcode(0, 'M'); qr.addData(FORM_URL); qr.make(); box.innerHTML = qr.createSvgTag({ cellSize: 6, margin: 2, scalable: true }); }
+  catch (e) { box.textContent = 'QR kod çizilemedi.'; }
+  $('qr-url').textContent = FORM_URL; $('qr').hidden = false;
+});
+$('qr-close').addEventListener('click', () => { $('qr').hidden = true; });
+
+(async () => {
+  const c = okuCred(); if (!c) return;
+  try { data = await getir(c); cred = c; goster(true); $('stamp').textContent = 'Güncel'; render(); timer = setInterval(() => yukle(true), 60000); }
+  catch (e) { silCred(); }
+})();
+</script>
+</body>
+</html>
